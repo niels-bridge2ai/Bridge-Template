@@ -1,0 +1,8 @@
+[
+  { "id": "s-1", "label": "Station A", "type": "machine", "position": [-3, 0, -2], "color": "#4f46e5" },
+  { "id": "s-2", "label": "Station B", "type": "machine", "position": [0, 0, -2], "color": "#10b981" },
+  { "id": "s-3", "label": "Station C", "type": "machine", "position": [3, 0, -2], "color": "#f59e0b" },
+  { "id": "s-4", "label": "Buffer 1", "type": "buffer", "position": [-1.5, 0, 1], "color": "#94a3b8" },
+  { "id": "s-5", "label": "Buffer 2", "type": "buffer", "position": [1.5, 0, 1], "color": "#94a3b8" },
+  { "id": "s-6", "label": "Output", "type": "output", "position": [0, 0, 3], "color": "#ef4444" }
+]
