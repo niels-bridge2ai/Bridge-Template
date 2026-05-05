@@ -1,0 +1,12 @@
+[
+  { "id": "j-1001", "title": "Assemble frame", "status": "in_progress", "tab": "Schedule", "assignee": "Alice", "dueDate": "2026-05-20", "resourceGroup": "Welding", "priority": 1 },
+  { "id": "j-1002", "title": "Cut steel sheets", "status": "complete", "tab": "Schedule", "assignee": "Bob", "dueDate": "2026-05-12", "resourceGroup": "Cutting", "priority": 2 },
+  { "id": "j-1003", "title": "Paint chassis", "status": "queued", "tab": "Resources", "assignee": "Carol", "dueDate": "2026-05-25", "resourceGroup": "Finishing", "priority": 3 },
+  { "id": "j-1004", "title": "QA inspection", "status": "in_progress", "tab": "Overview", "assignee": "Dave", "dueDate": "2026-05-15", "resourceGroup": "QA", "priority": 1 },
+  { "id": "j-1005", "title": "Pack for shipment", "status": "queued", "tab": "Resources", "assignee": "Eve", "dueDate": "2026-05-28", "resourceGroup": "Logistics", "priority": 4 },
+  { "id": "j-1006", "title": "Drill mounting holes", "status": "in_progress", "tab": "Schedule", "assignee": "Frank", "dueDate": "2026-05-18", "resourceGroup": "Machining", "priority": 2 },
+  { "id": "j-1007", "title": "Wire control panel", "status": "queued", "tab": "Schedule", "assignee": "Grace", "dueDate": "2026-05-22", "resourceGroup": "Electrical", "priority": 2 },
+  { "id": "j-1008", "title": "Final assembly", "status": "blocked", "tab": "Overview", "assignee": "Henry", "dueDate": "2026-05-30", "resourceGroup": "Assembly", "priority": 1 },
+  { "id": "j-1009", "title": "Customer walkthrough", "status": "queued", "tab": "Overview", "assignee": "Iris", "dueDate": "2026-06-02", "resourceGroup": "Customer Service", "priority": 5 },
+  { "id": "j-1010", "title": "Documentation update", "status": "complete", "tab": "Resources", "assignee": "Jack", "dueDate": "2026-05-10", "resourceGroup": "Documentation", "priority": 3 }
+]
