@@ -1,0 +1,27 @@
+[
+  {
+    "id": "snapshot-current",
+    "kpis": [
+      { "label": "Active Jobs", "value": 12, "delta": "+2" },
+      { "label": "Completed Today", "value": 7, "delta": "+1" },
+      { "label": "Blocked", "value": 3, "delta": "0" },
+      { "label": "On-Time Rate", "value": "94%", "delta": "+0.5%" }
+    ],
+    "throughput": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      "datasets": [
+        { "label": "Completed", "data": [12, 19, 15, 22, 18] },
+        { "label": "Started", "data": [14, 17, 18, 20, 19] }
+      ]
+    },
+    "byResourceGroup": {
+      "labels": ["Welding", "Cutting", "Finishing", "QA", "Assembly"],
+      "datasets": [{ "label": "Jobs in queue", "data": [4, 2, 3, 1, 5] }]
+    },
+    "recentEvents": [
+      { "ts": "2026-05-05T09:14:00Z", "level": "info", "message": "Job j-1002 completed" },
+      { "ts": "2026-05-05T09:02:00Z", "level": "warn", "message": "Job j-1008 blocked: parts pending" },
+      { "ts": "2026-05-05T08:48:00Z", "level": "info", "message": "Job j-1001 started" }
+    ]
+  }
+]
