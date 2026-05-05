@@ -15,3 +15,28 @@ describe('JsonFileDataSource.list', () => {
     expect(all[0].id).toBe('w1')
   })
 })
+
+describe('JsonFileDataSource.get', () => {
+  it('returns the record matching id', async () => {
+    const ds = new JsonFileDataSource<Widget>('widgets.json', fixturesDir)
+    const w = await ds.get('w2')
+    expect(w?.name).toBe('Widget Two')
+  })
+
+  it('returns null when id is not found', async () => {
+    const ds = new JsonFileDataSource<Widget>('widgets.json', fixturesDir)
+    expect(await ds.get('missing')).toBeNull()
+  })
+})
+
+describe('JsonFileDataSource error cases', () => {
+  it('throws a clear error when file is missing', async () => {
+    const ds = new JsonFileDataSource<Widget>('does-not-exist.json', fixturesDir)
+    await expect(ds.list()).rejects.toThrow()
+  })
+
+  it('throws a clear error when file is not an array', async () => {
+    const ds = new JsonFileDataSource<Widget>('not-array.json', fixturesDir)
+    await expect(ds.list()).rejects.toThrow(/Expected array/)
+  })
+})
