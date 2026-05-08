@@ -4,12 +4,16 @@ import { createRouter, createMemoryHistory } from 'vue-router'
 import App from '../src/App.vue'
 
 describe('App', () => {
-  it('renders Bridge Template title', () => {
-    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: { template: '<div>home</div>' } }] })
+  it('renders the layout shell', () => {
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/', component: { template: '<div>home</div>' } }]
+    })
     const wrapper = mount(App, {
       props: { modules: [] },
       global: { plugins: [router] }
     })
-    expect(wrapper.text()).toContain('Bridge Template')
+    expect(wrapper.find('.global-sidebar').exists()).toBe(true)
+    expect(wrapper.find('.top-bar').exists()).toBe(true)
   })
 })

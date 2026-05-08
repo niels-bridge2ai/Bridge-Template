@@ -1,0 +1,30 @@
+:root {
+  --global-header-height: 60px;
+  --app-navigator-width: 60px;
+  --bridge-bg: #f0f2f5;
+  --bridge-surface: #ffffff;
+  --bridge-border: #e2e8f0;
+  --bridge-text: #1a202c;
+  --bridge-text-muted: #64748b;
+  --bridge-primary: #3182ce;
+  --bridge-primary-hover: #2c5282;
+  --bridge-sidebar: #5e6977;
+  --bridge-sidebar-hover: #4a5460;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--bridge-text);
+  overflow: hidden;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+}

@@ -9,21 +9,32 @@ defineProps<{ modules: FrontendModuleConfig[] }>()
 
 <template>
   <div class="layout">
-    <Header />
-    <div class="body">
-      <Sidebar :modules="modules" />
+    <Sidebar :modules="modules" />
+    <div class="main-column">
+      <Header :modules="modules" />
       <main class="content"><RouterView /></main>
     </div>
-    <footer class="app-footer">Powered by Bridge2AI</footer>
   </div>
 </template>
 
-<style lang="scss" scoped>
-.layout { display: flex; flex-direction: column; height: 100vh; }
-.body { display: flex; flex: 1; min-height: 0; }
-.content { flex: 1; overflow: auto; padding: 1.5rem; background: #f8fafc; }
-.app-footer {
-  height: 32px; line-height: 32px; padding: 0 1rem;
-  background: #0f172a; color: #94a3b8; font-size: 12px; text-align: right;
+<style scoped>
+.layout {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+.main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--app-navigator-width, 60px);
+  min-width: 0;
+}
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 1.5rem;
+  background: #f0f2f5;
 }
 </style>

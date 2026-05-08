@@ -5,5 +5,5 @@ export const config: FrontendModuleConfig = {
   name: 'template-dashboard',
   route: '/templates/dashboard',
   view: DashboardView,
-  menu: { group: 'Templates', label: 'Dashboard (production status)' }
+  menu: { group: 'Templates', label: 'Dashboard (production status)', icon: '/icons/dashboard.svg' }
 }

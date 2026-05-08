@@ -1,23 +1,57 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import type { FrontendModuleConfig } from '../types.js'
+
+const props = defineProps<{ modules: FrontendModuleConfig[] }>()
+const route = useRoute()
+
+const currentModule = computed(() =>
+  props.modules.find((m) => m.route === route.path) ?? null
+)
 </script>
 
 <template>
-  <header class="app-header">
-    <div class="brand">
-      <img src="/branding/logo.svg" alt="Bridge2AI" class="logo" />
-      <span class="title">Bridge Template</span>
+  <div class="top-bar">
+    <div class="left-section">
+      <img
+        v-if="currentModule"
+        :src="currentModule.menu.icon ?? '/icons/tiles.svg'"
+        :alt="currentModule.menu.label"
+        class="app-icon"
+      />
+      <span v-if="currentModule" class="app-title">{{ currentModule.menu.label }}</span>
     </div>
-  </header>
+  </div>
 </template>
 
-<style lang="scss" scoped>
-.app-header {
-  display: flex; align-items: center;
-  height: 56px; padding: 0 1rem;
-  background: #0f172a; color: #f8fafc;
-  border-bottom: 1px solid #1e293b;
+<style scoped>
+.top-bar {
+  height: var(--global-header-height, 60px);
+  background-color: #5e6977;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  position: relative;
 }
-.brand { display: flex; align-items: center; gap: .75rem; }
-.logo { height: 28px; }
-.title { font-weight: 600; letter-spacing: .02em; }
+
+.left-section {
+  display: flex;
+  align-items: center;
+}
+
+.app-icon {
+  height: 30px;
+  width: 30px;
+  margin-left: 80px;
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+.app-title {
+  font-size: 1.2em;
+  color: #dce3ee;
+  margin-left: 10px;
+  font-weight: bold;
+}
 </style>
