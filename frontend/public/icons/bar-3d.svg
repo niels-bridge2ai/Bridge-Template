@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Bar 1 (short) -->
+  <polygon points="6,38 14,38 14,28 6,28" fill="#DBE2EF"/>
+  <polygon points="14,38 18,36 18,26 14,28" fill="#DBE2EF" opacity="0.85"/>
+  <polygon points="6,28 14,28 18,26 10,26" fill="#DBE2EF" opacity="0.7"/>
+
+  <!-- Bar 2 (medium) -->
+  <polygon points="20,38 28,38 28,22 20,22" fill="#DBE2EF"/>
+  <polygon points="28,38 32,36 32,20 28,22" fill="#DBE2EF" opacity="0.85"/>
+  <polygon points="20,22 28,22 32,20 24,20" fill="#DBE2EF" opacity="0.7"/>
+
+  <!-- Bar 3 (tall) -->
+  <polygon points="34,38 42,38 42,14 34,14" fill="#DBE2EF"/>
+  <polygon points="42,38 46,36 46,12 42,14" fill="#DBE2EF" opacity="0.85"/>
+  <polygon points="34,14 42,14 46,12 38,12" fill="#DBE2EF" opacity="0.7"/>
+
+  <!-- Floor reference line -->
+  <polygon points="4,40 40,40 46,38 10,38" fill="#DBE2EF" opacity="0.4"/>
+</svg>
