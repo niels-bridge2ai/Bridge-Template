@@ -111,8 +111,27 @@ A report is just a module — typically modeled on `template-jobs` (table + filt
 - Module names are kebab-case and unique across both ends (the same name on both sides identifies a paired full-stack module).
 - Backend `basePath` starts with `/api/`.
 - Frontend routes are decided by the module — convention is `/templates/<name>` for example modules, free-form for client modules.
-- Sample data is small (10–50 records) and lives in `/data/<topic>.json`.
+- Sample data is small (10–50 records) and lives in `/data/<topic>.json`. Larger demo datasets live in `data/demo/` with their own `README.md`.
 - No shared types package — each end declares its own. Add a `shared/` folder if you find yourself duplicating heavily.
+
+## Style references — clone these, don't reinvent
+
+The three template modules are the canonical style reference. When building a new module, **read the matching template first** and copy its patterns rather than rolling your own.
+
+| If you're building… | Clone from |
+|---|---|
+| A 3D scene with bars on a grid | `frontend/src/modules/template-3d/views/SceneView.vue` |
+| A bottom detail panel with tabs | `frontend/src/modules/template-3d/components/DetailPanel.vue` |
+| A tabular report | `frontend/src/modules/template-jobs/views/JobsView.vue` |
+| A KPI dashboard | `frontend/src/modules/template-dashboard/views/DashboardView.vue` |
+
+Specific things future agents have gotten wrong and should not repeat:
+
+- **3D bar colors:** the viridis stops in `SceneView.vue` (`#440154` → `#fde725`) are the house style. Map a `[0, 1]` value through them. Do not introduce discrete red/green/amber zone colors unless the user explicitly asks for traffic-light feedback.
+- **Bottom panels:** copy `DetailPanel.vue`'s structure (tabbed, `max-height: 42–48%`, scoped `--bridge-*` tokens). Don't write a panel skeleton from scratch.
+- **Sparklines / trends:** prefer Chart.js (already a dep) over hand-rolled SVG paths.
+- **Currency:** the `data/demo/` dataset is **CAD**. Format with `Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' })`.
+- **Buttons:** the `.btn`, `.btn-primary`, `.btn-outline`, `.btn-icon` utility classes in `frontend/src/assets/global.scss` are the only button styles — don't redefine them per module.
 
 ## Commands
 
