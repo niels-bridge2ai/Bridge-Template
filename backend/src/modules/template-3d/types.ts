@@ -1,7 +1,8 @@
 export interface SceneObject {
   id: string
-  label: string
-  type: 'machine' | 'buffer' | 'output'
-  position: [number, number, number]
-  color: string
+  sampleId: string
+  sampleLabel: string
+  date: string
+  value: number
+  type: string
 }
